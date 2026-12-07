@@ -50,6 +50,23 @@
   </tr>
 </table>
 
+### Наблюдаемость, Zero-PII и LLM-as-a-Judge (Langfuse)
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/08-langfuse-zero-pii.png" alt="Langfuse Trace с обезличенными токенами Zero-PII" width="820"/><br/>
+      <sub><b>Контур Zero-PII-to-LLM в Langfuse:</b> телефон <code>[PHONE_1]</code>, карта <code>[CARD_1]</code>, CVV <code>[REDACTED_SECRET]</code>, IBAN <code>[ACCOUNT_1]</code>, УНП <code>[INN_1]</code> — <code>pii_protected_count: 7</code>, <code>hard_blocked_secrets: 1</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/09-langfuse-llm-judge.png" alt="Спан llm-as-a-judge и оценка безопасности в Langfuse" width="820"/><br/>
+      <sub><b>Фоновый аудит <code>llm-as-a-judge</code>:</b> независимая проверка финального ответа (<code>Severity: "OK"</code>, <code>Score: 1</code>) с фиксацией скора <code>llm_as_a_judge</code> и обоснованием вердикта</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Ключевые возможности
