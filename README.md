@@ -4,6 +4,54 @@
 
 ---
 
+## Скриншоты интерфейса и ключевых юзкейсов
+
+### Интерфейс СберБизнес (СББОЛ)
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/01-login.png" alt="Экран входа СберБизнес" width="260"/><br/>
+      <sub><b>Экран входа и демо-доступ</b><br/>Логин/пароль и выбор демо-профилей ИП / ЮЛ</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/02-home.png" alt="Главный экран и кнопка AI-чата" width="260"/><br/>
+      <sub><b>Главный экран СББОЛ (BYN)</b><br/>Карусель счетов, операции и пульсирующая кнопка AI-чата</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/03-documents.png" alt="Реестр документов PAYDOCBY" width="260"/><br/>
+      <sub><b>Платёжные документы (PAYDOCBY)</b><br/>Статусы: черновики, на подписи, в обработке</sub>
+    </td>
+  </tr>
+</table>
+
+### Ключевые AI-юзкейсы в чате
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/04-ai-documents-slider.png" alt="Слайдбар платёжных документов в AI-чате" width="320"/><br/>
+      <sub><b>Слайдбар платёжных документов</b><br/>Фильтры по статусам и быстрый переход к документу</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/05-ai-erip-sliders.png" alt="Интерактивный выбор оператора ЕРИП" width="320"/><br/>
+      <sub><b>Интерактивные чип-слайдеры ЕРИП</b><br/>Детерминированный выбор оператора А1 / МТС / life:)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/06-ai-hitl-confirm.png" alt="Карточка HITL-подтверждения платежа" width="320"/><br/>
+      <sub><b>HITL 2.0 подтверждение платежа</b><br/>Подготовка ПП контрагенту с подписью или редактированием</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/07-ai-requisites.png" alt="Карточка реквизитов счетов" width="320"/><br/>
+      <sub><b>Карточки реквизитов счетов</b><br/>УНП, IBAN, БИК и кнопки «Копировать», «Поделиться», «PDF»</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Ключевые возможности
 
 ### 1. 22 активных B2B-инструмента AI-ассистента (Беларусь, BYN / USD)
@@ -94,6 +142,7 @@ BankHack/
 ├── config.yaml                               # Единая конфигурация LLM, агента (thinking, fast_return), DLP и ретраев
 ├── docker-compose.yml                        # Полный стек: Nginx, AI Gateway, PostgreSQL 16, Langfuse, Grafana/Loki/ClickHouse
 ├── specs/001-b2b-modernization/              # Spec-Kit артефакты (spec, plan, data-model, contracts, quickstart)
+├── docs/screenshots/                         # Скриншоты интерфейса СББОЛ и AI-юзкейсов для README
 ├── data/live_demo_testcases_report.md        # Живой отчёт тестирования MVP и B2B-функций (29/29 PASS)
 ├── infra/grafana/                            # Дашборды Grafana (observability, errors) и RUNBOOK.md
 ├── frontend/
@@ -109,7 +158,7 @@ BankHack/
 │   │   ├── Telemetry/                        # LangfuseClient, LangfuseIngestionQueue, LlmSecurityJudgeService
 │   │   └── Data/                             # PostgresAuditSink (security_audit_log)
 │   └── TeaMate.AiGateway.Api/Banking/        # B2bV1Endpoints (/api/v1/*), BankEndpoints (/api/bank/*), BankEndpoints.Documents (PDF), BankEndpoints.Privacy
-└── tests/TeaMate.Tests/                      # 62 оффлайн-теста (вкл. B2bHackathonEvaluationTests) + Live Evaluation матрицы
+└── tests/TeaMate.Tests/                      # 72 оффлайн-теста (вкл. B2bHackathonEvaluationTests) + Live Evaluation матрицы
 ```
 
 ---
@@ -123,7 +172,7 @@ Copy-Item .env.example .env
 # 1. Запуск всех сервисов в Docker Compose
 docker compose up -d --build
 
-# 2. Прогон всех оффлайн юнит- и интеграционных тестов бэкенда (.NET 9 — 62 теста)
+# 2. Прогон всех оффлайн юнит- и интеграционных тестов бэкенда (.NET 9 — 72 теста)
 dotnet test TeaMate.slnx --nologo --filter "FullyQualifiedName!~LiveApi40EvaluationTests"
 
 # (Опционально) Прогон live-сценариев против http://localhost:8088
